@@ -268,6 +268,18 @@ GPU_MAX_HW_QUEUES=24 /opt/rocm/bin/rocprofv3 --input "rocprofv3-input.json" -- b
 
 After that the traces from both passes can be viewed in [Perfetto](https://ui.perfetto.dev/). See which pass would benefit your needs: the pass with counters (pass 1) produces a much larger trace than the one without (pass 2).
 
+Pass 1 in Perfetto, with the PMC counter tracks and the arguments of a kernel dispatch including the collected counter values:
+
+![Pass 1 in Perfetto: the timeline with the PMC counter tracks](https://amirsojoodi.github.io/files/Posts/AMD/ROCprofilers/image-20260226-062115.png)
+
+![Pass 1 in Perfetto: the arguments of a kernel dispatch, including the collected counter values](https://amirsojoodi.github.io/files/Posts/AMD/ROCprofilers/image-20260226-062651.png)
+
+And pass 2, with the kernel dispatches per stream and the HIP API calls per thread:
+
+![Pass 2 in Perfetto: kernel dispatches per stream and HIP API calls per thread](https://amirsojoodi.github.io/files/Posts/AMD/ROCprofilers/image-20260226-062434.png)
+
+![Pass 2 in Perfetto: the arguments of a kernel dispatch](https://amirsojoodi.github.io/files/Posts/AMD/ROCprofilers/image-20260226-062722.png)
+
 ### Thread Tracing
 
 Advanced thread tracing capabilities allow users to capture the behavior of individual threads or wavefronts. This is particularly useful for identifying load imbalance or divergent execution patterns. However, thread tracing generates a large volume of data and can significantly impact performance. Therefore, it is often used in conjunction with filters to focus on specific threads or wavefronts of interest.
@@ -794,6 +806,12 @@ With the input file:
   ]
 }
 ```
+
+Example traces of the rocSHMEM functional test in Perfetto:
+
+![rocSHMEM functional test in Perfetto: CPU call-stack samples and per-thread metrics](https://amirsojoodi.github.io/files/Posts/AMD/ROCprofilers/image-20260302-194330.png)
+
+![rocSHMEM functional test in Perfetto: HIP API calls, PMC counter tracks, and streams](https://amirsojoodi.github.io/files/Posts/AMD/ROCprofilers/image-20260302-194412.png)
 
 ## References
 
