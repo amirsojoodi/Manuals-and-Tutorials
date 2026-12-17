@@ -1,5 +1,5 @@
 ---
-title: 'HIP __device__ Function Attributes: inline, always_inline, noinline, used, flatten'
+title: 'HIP device Function Attributes'
 date: 2026-08-17
 permalink: /posts/Attributes/
 tags:
